@@ -1,0 +1,57 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1 class="title">Employee Management System</h1>
+    <h3 class="subtitle">Login</h3>
+
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+      <label class="form-label" for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="Enter Email"
+        class="form-control mb-3"
+        [(ngModel)]="email"
+        required
+        email
+      >
+
+      <label class="form-label" for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Enter Password"
+        class="form-control"
+        [(ngModel)]="password"
+        required
+      >
+
+      <div class="remember-me">
+        <input
+          id="rememberMe"
+          name="rememberMe"
+          type="checkbox"
+          [(ngModel)]="rememberMe"
+        >
+        <label for="rememberMe">Remember Me</label>
+      </div>
+
+      <p class="text-danger mt-2" role="alert" aria-live="polite">
+        {{ errorMessage() }}
+      </p>
+
+      <button
+        class="btn btn-primary w-100 mt-3"
+        type="submit"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      New user? <a routerLink="/signup">Sign up</a>
+    </p>
+  </div>
+</div>

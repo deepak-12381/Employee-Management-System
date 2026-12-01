@@ -1,0 +1,62 @@
+.admin-users-page {
+  background: #f4f6f9;
+  min-height: calc(100vh - 4.25rem);
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-description {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.filter-control {
+  margin-bottom: 1.25rem;
+  max-width: 260px;
+}
+
+.filter-control label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.approvals-table,
+.empty-state {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
+}
+
+.approvals-table .table {
+  margin-bottom: 0;
+}
+
+.action-cell {
+  display: flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.role-select {
+  min-width: 130px;
+}
+
+.empty-state {
+  padding: 2rem;
+}
+
+.empty-state h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: #666;
+  margin-bottom: 0;
+}

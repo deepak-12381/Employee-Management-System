@@ -1,0 +1,31 @@
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(to right, #1d2671, #c33764);
+}
+
+.signup-card {
+  width: min(100%, 480px);
+  background: white;
+  padding: 36px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.title,
+.subtitle {
+  text-align: center;
+}
+
+.title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: gray;
+  margin-bottom: 24px;
+}

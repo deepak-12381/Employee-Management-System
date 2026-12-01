@@ -1,0 +1,79 @@
+<main class="dashboard-container">
+  <div class="container py-5">
+    <h1 class="dashboard-title">{{ roleTitle }}</h1>
+
+    <section class="dashboard-card">
+      <h2>Welcome{{ user ? ', ' + user.fullName : '' }}</h2>
+      @if (user?.role === 'ADMIN') {
+        <p>Manage your employee directory and keep your organization up to date.</p>
+      } @else if (user?.role === 'MANAGER') {
+        <p>Use employee management to review and maintain your team directory.</p>
+      } @else {
+        <p>You are signed in to the Employee Management System.</p>
+      }
+
+      @if (user && canManageEmployees(user.role)) {
+        <a class="btn btn-primary btn-lg mt-3" routerLink="/employees">
+          Go to Employee Management
+        </a>
+      }
+    </section>
+
+    @if (user?.role === 'EMPLOYEE') {
+      <section class="profile-card" aria-labelledby="profile-title">
+        <h2 id="profile-title">My Profile</h2>
+        @if (profileLoading) {
+          <p role="status">Loading your profile...</p>
+        } @else if (profileError) {
+          <p class="profile-error" role="alert">{{ profileError }}</p>
+        } @else if (profile) {
+          <dl class="profile-details">
+            <div><dt>Full name</dt><dd>{{ profile.fullName }}</dd></div>
+            <div><dt>Email</dt><dd>{{ profile.email }}</dd></div>
+            <div><dt>Department</dt><dd>{{ profile.department }}</dd></div>
+            <div><dt>Role</dt><dd>{{ profile.role }}</dd></div>
+            <div><dt>Status</dt><dd>{{ profile.status }}</dd></div>
+          </dl>
+        }
+      </section>
+    }
+
+    @if (user?.role === 'ADMIN') {
+      <section class="admin-stats" aria-label="Administration overview">
+        <a class="stat-card" routerLink="/employees">
+          <span>Total employees</span>
+          <strong>
+            @if (totalEmployees !== null) {
+              {{ totalEmployees }}
+            } @else if (employeeCountError) {
+              Unavailable
+            } @else {
+              Loading...
+            }
+          </strong>
+          @if (employeeCountError) {
+            <small role="alert">{{ employeeCountError }}</small>
+          }
+          <span class="stat-link">View employees</span>
+        </a>
+
+        <a class="stat-card" routerLink="/admin/users">
+          <span>Pending approvals</span>
+          <strong>
+            @if (pendingApprovals !== null) {
+              {{ pendingApprovals }}
+            } @else if (pendingApprovalsError) {
+              Unavailable
+            } @else {
+              Loading...
+            }
+          </strong>
+          @if (pendingApprovalsError) {
+            <small role="alert">{{ pendingApprovalsError }}</small>
+          }
+          <span class="stat-link">Review approvals</span>
+        </a>
+      </section>
+    }
+  </div>
+</main>

@@ -1,0 +1,26 @@
+ @if (currentUser(); as user) {
+   <nav class="app-navbar" aria-label="Main navigation">
+     <a class="brand" routerLink="/dashboard">Employee Management</a>
+     <div class="nav-links">
+       <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">
+         Dashboard
+       </a>
+       @if (canManageEmployees(user.role)) {
+         <a routerLink="/employees" routerLinkActive="active" ariaCurrentWhenActive="page">
+           Employees
+         </a>
+       }
+       @if (user.role === 'ADMIN') {
+         <a routerLink="/admin/users" routerLinkActive="active" ariaCurrentWhenActive="page">
+           User Approvals
+         </a>
+       }
+     </div>
+     <div class="user-actions">
+       <span class="user-name">{{ user.fullName }}</span>
+       <span class="role-badge">{{ user.role }}</span>
+       <button type="button" class="logout-button" (click)="logout()">Log out</button>
+     </div>
+   </nav>
+ }
+ <router-outlet></router-outlet>

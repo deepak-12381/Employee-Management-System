@@ -1,0 +1,102 @@
+<main class="admin-users-page">
+  <div class="container py-5">
+    <h1 class="page-title">User Approvals</h1>
+    <p class="page-description">Review requests and manage user accounts.</p>
+
+    <div class="filter-control">
+      <label for="statusFilter">Status</label>
+      <select
+        id="statusFilter"
+        class="form-select"
+        [(ngModel)]="statusFilter"
+        (ngModelChange)="loadUsers()"
+      >
+        @for (status of statusOptions; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+    }
+    @if (successMessage) {
+      <div class="alert alert-success" role="status">{{ successMessage }}</div>
+    }
+
+    @if (isLoading) {
+      <p role="status">Loading users...</p>
+    } @else if (users.length === 0 && !errorMessage) {
+      <section class="empty-state">
+        <h2>{{ statusFilter === 'PENDING' ? 'No pending approvals' : 'No users found' }}</h2>
+        <p>There are no users with this status.</p>
+      </section>
+    } @else if (users.length > 0) {
+      <div class="table-responsive approvals-table">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Department</th>
+              <th scope="col">Requested</th>
+              <th scope="col">Status</th>
+              <th scope="col">Role</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td>{{ user.fullName }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.department }}</td>
+                <td>{{ user.createdAt | date:'mediumDate' }}</td>
+                <td>{{ user.status }}</td>
+                <td>
+                  @if (user.status === 'ACTIVE') {
+                    <select
+                      class="form-select form-select-sm role-select"
+                      [ngModel]="user.role"
+                      (ngModelChange)="updateRole(user, $event)"
+                      [disabled]="processingUserId !== null || isOwnAccount(user)"
+                      [attr.aria-label]="'Role for ' + user.fullName"
+                    >
+                      <option value="ADMIN">ADMIN</option>
+                      <option value="MANAGER">MANAGER</option>
+                      <option value="EMPLOYEE">EMPLOYEE</option>
+                    </select>
+                  } @else {
+                    {{ user.role }}
+                  }
+                </td>
+                <td class="action-cell">
+                  @if (user.status === 'PENDING') {
+                    <button
+                      type="button"
+                      class="btn btn-success btn-sm"
+                      [disabled]="processingUserId !== null || isOwnAccount(user)"
+                      (click)="reviewUser(user, 'approve')"
+                    >
+                      {{ processingUserId === user.id ? 'Working...' : 'Approve' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      [disabled]="processingUserId !== null || isOwnAccount(user)"
+                      (click)="reviewUser(user, 'reject')"
+                    >
+                      Reject
+                    </button>
+                  } @else {
+                    <span aria-hidden="true">—</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</main>

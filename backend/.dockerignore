@@ -1,0 +1,9 @@
+target/
+.idea/
+idea-old/
+*.iml
+*.old
+error.txt
+application-local.properties
+src/main/resources/application-local.properties
+.git/

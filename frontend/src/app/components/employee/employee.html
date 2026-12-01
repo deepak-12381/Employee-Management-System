@@ -1,0 +1,211 @@
+ <div class="container mt-5">
+
+  <h1 class="text-center mb-5 fw-bold">
+    Employee Management
+  </h1>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="successMessage" class="alert alert-success" role="status">
+    {{ successMessage }}
+  </div>
+
+  @if (canManageEmployees) {
+  <!-- FORM CARD -->
+
+  <div class="card shadow-lg p-4 mb-5 border-0 rounded-4">
+
+    <form>
+
+      <div class="row g-3">
+
+        <div class="col-md-4">
+
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            placeholder="Enter Name"
+            [(ngModel)]="employee.name"
+            name="name"
+            required
+          >
+
+        </div>
+        <div class="col-md-4">
+
+          <input
+            type="email"
+            class="form-control form-control-lg"
+            placeholder="Enter Email"
+            [(ngModel)]="employee.email"
+            name="email"
+            required
+          >
+
+        </div>
+
+        <div class="col-md-4">
+
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            placeholder="Enter Department"
+            [(ngModel)]="employee.department"
+            name="department"
+            required
+          >
+
+        </div>
+
+      </div>
+
+      <div class="mt-4">
+
+        <button
+          type="button"
+          (click)="onSubmit()"
+          class="btn btn-primary btn-lg px-4"
+        >
+
+          {{ isEditMode ? 'Update Employee' : 'Add Employee' }}
+
+        </button>
+
+        <button
+          *ngIf="isEditMode"
+          type="button"
+          class="btn btn-secondary btn-lg ms-3"
+          (click)="resetForm()"
+        >
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+  }
+
+  <!-- EXPORT BUTTONS -->
+
+  <div class="mb-4 d-flex gap-3">
+
+    <button
+      class="btn btn-success"
+      (click)="exportToExcel()"
+    >
+      Export Excel
+    </button>
+
+    <button
+      class="btn btn-danger"
+      (click)="exportToPDF()"
+    >
+      Export PDF
+    </button>
+
+  </div>
+
+  <!-- SUMMARY SECTION -->
+
+  <div class="summary-container mb-4">
+
+    <div class="summary-card">
+      <h3>Total Employees</h3>
+      <p>{{ totalEmployees }}</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>IT Department</h3>
+      <p>{{ itCount }}</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>HR Department</h3>
+      <p>{{ hrCount }}</p>
+    </div>
+
+  </div>
+
+  <!-- DATE FILTER -->
+
+   
+  <!-- TABLE CARD -->
+
+  <div class="card shadow-lg p-4 border-0 rounded-4">
+
+    <div class="table-responsive">
+
+      <table class="table table-hover align-middle">
+
+        <thead class="table-primary">
+
+          <tr>
+
+            <th>S.No</th>
+            <th>Emp ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            @if (canManageEmployees) {
+              <th>Action</th>
+            }
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let emp of employees; let i = index">
+
+            <td>{{ i + 1 }}</td>
+            <td>{{ emp.id }}</td>
+
+            <td>{{ emp.name }}</td>
+
+            <td>{{ emp.email }}</td>
+
+            <td>{{ emp.department }}</td>
+
+            @if (canManageEmployees) {
+            <td>
+
+              <button
+                type="button"
+                class="btn btn-warning me-2"
+                (click)="editEmployee(emp)"
+              >
+
+                Edit
+
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-danger"
+                (click)="deleteEmployee(emp)"
+              >
+
+                Delete
+
+              </button>
+
+            </td>
+            }
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
